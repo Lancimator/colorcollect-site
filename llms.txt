@@ -1,6 +1,6 @@
 # ColorCollect
 
-> ColorCollect (colorcollectapp.com) is a free color scavenger hunt photo game for Android: pick a color, photograph real-world things that match it, and the shots snap into one shareable photo montage — solo, or with friends via a 6-letter room code and no accounts. It is not the unrelated "Color Collect" color-picker app.
+> ColorCollect (colorcollectapp.com) is a free color scavenger hunt photo game for Android and iPhone: pick a color, photograph real-world things that match it, and the shots snap into one shareable photo montage — solo, or with friends via a 6-letter room code and no accounts. It is not the unrelated "Color Collect" color-picker app.
 
 This site also gives away free printable color scavenger hunt sheets and hunt ideas for kids, classrooms, parties, families and long-distance friends and couples.
 
@@ -9,6 +9,7 @@ This site also gives away free printable color scavenger hunt sheets and hunt id
 - [Color scavenger hunt guide](https://colorcollectapp.com/color-scavenger-hunt/): rules, variations and color lists for every age
 - [Free printable color scavenger hunt](https://colorcollectapp.com/color-scavenger-hunt-printable/): four print-ready sheets (kids, adults and parties, classroom rainbow, road trip)
 - [Color scavenger hunt generator](https://colorcollectapp.com/color-scavenger-hunt-generator/): builds a custom printable list by age and number of colors
+- [Photo scavenger hunt ideas](https://colorcollectapp.com/photo-scavenger-hunt-ideas/): 80 prompts for kids, teens, adults, parties, town, nature and indoors
 - [Fall scavenger hunt](https://colorcollectapp.com/fall-scavenger-hunt/): A free printable fall scavenger hunt built around autumn colors — two sheets for a nature walk with kids or adults, plus 20 things to find.
 - [Thanksgiving scavenger hunt](https://colorcollectapp.com/thanksgiving-scavenger-hunt/): A free printable Thanksgiving scavenger hunt for kids and family — an indoor color hunt to run while dinner cooks, plus 20 things to find.
 - [Christmas scavenger hunt](https://colorcollectapp.com/christmas-scavenger-hunt/): A free printable Christmas scavenger hunt for kids and family — a color hunt for indoor decorations and a Christmas lights walk.
