@@ -288,6 +288,13 @@ figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-tr
 .map-tease{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:38px 34px 30px;box-shadow:0 24px 60px -34px rgba(23,23,29,.4)}
 .map-tease h2{margin-top:0}
 
+/* ---- video-studio teaser (Map trail clip) ----------------------------------------------- */
+.video-tease{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px 44px;align-items:center}
+.video-tease h2{margin-top:0}
+.vt-fig{margin:0;max-width:300px;width:100%;padding:10px 10px 0;border-radius:26px;justify-self:center}
+.vt-video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#0f2a2c}
+@media(max-width:760px){.video-tease{grid-template-columns:1fr}.vt-fig{max-width:280px}}
+
 /* ---- footer ------------------------------------------------------------------ */
 .site-foot{margin:100px 0 46px;color:var(--ink2);font-size:14px}
 .foot-legal{font-size:12px;opacity:.75;margin:14px 0 0}
@@ -617,6 +624,11 @@ if(!rm&&'IntersectionObserver' in window){
 els.forEach(function(e){e.classList.add('rev');});
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.06});
 els.forEach(function(e){io.observe(e);});
+}
+var vids=[].slice.call(document.querySelectorAll('video[data-autoplay]'));
+if(!rm&&vids.length&&'IntersectionObserver' in window){
+var vo=new IntersectionObserver(function(en){en.forEach(function(x){var v=x.target;if(x.isIntersecting){var p=v.play();if(p&&p.catch){p.catch(function(){v.controls=true;});}}else{v.pause();}});},{threshold:.35});
+vids.forEach(function(v){v.controls=false;vo.observe(v);});
 }
 })();
 </script>
