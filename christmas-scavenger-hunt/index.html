@@ -315,7 +315,6 @@ figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-tr
 .cc-consent-actions{display:flex;gap:8px;flex:0 0 auto}
 .cc-consent-actions button{font:inherit;font-weight:650;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .cc-consent-actions button:hover{border-color:var(--accent-700)}
-#cc-consent-accept{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 
 /* ---- motion ------------------------------------------------------------------ */
 .js .rev{opacity:0;transform:translateY(24px)}
@@ -351,6 +350,13 @@ figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-tr
 .print-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 0}
 .print-btn{font:inherit;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 26px;transition:transform .2s,box-shadow .2s}
 .print-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(23,23,29,.6)}
+.print-btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.contact-form{display:grid;gap:6px;max-width:560px}
+.contact-form label{font-weight:650;margin-top:10px}
+.contact-form input,.contact-form textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.contact-form textarea{resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--accent-600);outline-offset:1px}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin:0 0 26px;box-shadow:0 18px 44px -30px rgba(23,23,29,.45)}
 .sheet-head{margin:0 0 16px}
 .sheet h3{margin:0 0 6px;font-size:1.42rem}
@@ -444,8 +450,7 @@ document.documentElement.classList.add('apple');
 var go=function(){var a=document.querySelectorAll('a[data-ios]');for(var i=0;i<a.length;i++){a[i].href=a[i].getAttribute('data-ios');}};
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
 })();</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});window.ccLoadGa=function(){if(window.ccGaLoaded)return;window.ccGaLoaded=true;gtag('js',new Date());gtag('config','G-K3B361ZJLR');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-K3B361ZJLR';document.head.appendChild(s);};try{if(localStorage.getItem('cc_consent')==='granted')ccLoadGa();}catch(e){}</script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68a36821385e45ffa2d5e6e0cd55bd92"}'></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});window.ccLoadAnalytics=function(){if(window.ccAnalyticsLoaded)return;window.ccAnalyticsLoaded=true;window.ccGaLoaded=true;gtag('js',new Date());gtag('config','G-K3B361ZJLR');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-K3B361ZJLR';document.head.appendChild(s);var c=document.createElement('script');c.defer=true;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token": "68a36821385e45ffa2d5e6e0cd55bd92"}');document.head.appendChild(c);};try{if(localStorage.getItem('cc_consent_v2')==='granted')ccLoadAnalytics();}catch(e){}</script>
 </head>
 <body>
 <header class="site-head"><div class="wrap head-in">
@@ -558,6 +563,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <a href="https://colorcollectapp.com/privacy-policy/">Privacy policy</a>
 <a href="https://colorcollectapp.com/terms-of-service/">Terms of service</a>
 <a href="https://colorcollectapp.com/impressum/">Impressum</a>
+<a href="/contact/">Contact</a>
 <a href="#" id="cc-settings" hidden>Cookie settings</a>
 <a href="/color-of-the-day/">Color of the day</a>
 <a href="/color-of-the-day-widget/">Color of the day widget</a>
@@ -574,19 +580,20 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 </div>
 </div></footer>
 <div id="cc-consent" class="cc-consent" role="region" aria-label="Cookie consent" hidden>
-<p>With your consent we use Google Analytics cookies to understand site traffic. Nothing is loaded until you accept; you can change your mind anytime via "Cookie settings" at the bottom of every page. <a href="https://colorcollectapp.com/privacy-policy/#cookies">Privacy policy</a></p>
+<p>With your consent we use Google Analytics (which sets cookies) and Cloudflare Web Analytics (no cookies) to understand site traffic. Nothing is loaded until you accept; you can change your mind anytime via "Cookie settings" at the bottom of every page. <a href="https://colorcollectapp.com/privacy-policy/#cookies">Privacy policy</a></p>
 <div class="cc-consent-actions">
 <button type="button" id="cc-consent-decline">Decline</button>
 <button type="button" id="cc-consent-accept">Accept</button>
 </div>
 </div>
 <script>(function(){
-var KEY='cc_consent',saved=null;
-try{saved=localStorage.getItem(KEY);}catch(e){}
+var KEY='cc_consent_v2',saved=null;
+try{saved=localStorage.getItem(KEY);localStorage.removeItem('cc_consent');}catch(e){}
 var el=document.getElementById('cc-consent');
 if(!el)return;
 // Withdrawing must be as easy as accepting (GDPR Art. 7(3)): stop GA and
-// expire its cookies on this host and the parent domain.
+// expire its cookies on this host and the parent domain. The cookieless
+// Cloudflare beacon can't be unloaded mid-page; it isn't loaded on the next.
 function revoke(){
 if(window.ccGaLoaded)gtag('consent','update',{'analytics_storage':'denied'});
 document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
@@ -596,7 +603,7 @@ document.cookie=n+'=;max-age=0;path=/';document.cookie=n+'=;max-age=0;path=/;dom
 document.getElementById('cc-consent-accept').addEventListener('click',function(){
 try{localStorage.setItem(KEY,'granted');}catch(e){}
 if(window.ccGaLoaded)gtag('consent','update',{'analytics_storage':'granted'});
-ccLoadGa();el.hidden=true;
+ccLoadAnalytics();el.hidden=true;
 });
 document.getElementById('cc-consent-decline').addEventListener('click',function(){
 try{localStorage.setItem(KEY,'denied');}catch(e){}

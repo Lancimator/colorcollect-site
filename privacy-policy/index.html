@@ -313,7 +313,6 @@ figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-tr
 .cc-consent-actions{display:flex;gap:8px;flex:0 0 auto}
 .cc-consent-actions button{font:inherit;font-weight:650;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .cc-consent-actions button:hover{border-color:var(--accent-700)}
-#cc-consent-accept{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 
 /* ---- motion ------------------------------------------------------------------ */
 .js .rev{opacity:0;transform:translateY(24px)}
@@ -349,6 +348,13 @@ figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-tr
 .print-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:22px 0 0}
 .print-btn{font:inherit;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 26px;transition:transform .2s,box-shadow .2s}
 .print-btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(23,23,29,.6)}
+.print-btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.contact-form{display:grid;gap:6px;max-width:560px}
+.contact-form label{font-weight:650;margin-top:10px}
+.contact-form input,.contact-form textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.contact-form textarea{resize:vertical}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--accent-600);outline-offset:1px}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px;margin:0 0 26px;box-shadow:0 18px 44px -30px rgba(23,23,29,.45)}
 .sheet-head{margin:0 0 16px}
 .sheet h3{margin:0 0 6px;font-size:1.42rem}
@@ -442,8 +448,7 @@ document.documentElement.classList.add('apple');
 var go=function(){var a=document.querySelectorAll('a[data-ios]');for(var i=0;i<a.length;i++){a[i].href=a[i].getAttribute('data-ios');}};
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
 })();</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});window.ccLoadGa=function(){if(window.ccGaLoaded)return;window.ccGaLoaded=true;gtag('js',new Date());gtag('config','G-K3B361ZJLR');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-K3B361ZJLR';document.head.appendChild(s);};try{if(localStorage.getItem('cc_consent')==='granted')ccLoadGa();}catch(e){}</script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68a36821385e45ffa2d5e6e0cd55bd92"}'></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});window.ccLoadAnalytics=function(){if(window.ccAnalyticsLoaded)return;window.ccAnalyticsLoaded=true;window.ccGaLoaded=true;gtag('js',new Date());gtag('config','G-K3B361ZJLR');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-K3B361ZJLR';document.head.appendChild(s);var c=document.createElement('script');c.defer=true;c.src='https://static.cloudflareinsights.com/beacon.min.js';c.setAttribute('data-cf-beacon','{"token": "68a36821385e45ffa2d5e6e0cd55bd92"}');document.head.appendChild(c);};try{if(localStorage.getItem('cc_consent_v2')==='granted')ccLoadAnalytics();}catch(e){}</script>
 </head>
 <body>
 <header class="site-head"><div class="wrap head-in">
@@ -460,7 +465,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy policy</li></ol></nav><section class="color-hero">
 <div class="eyebrow">Legal</div>
 <h1>Privacy policy</h1>
-<p class="hero-sub">Last updated: 2026-11-21. This document explains what data the ColorCollect app ("the app", "we") and this website collect, why, and how long it stays around.</p>
+<p class="hero-sub">Last updated: 2026-12-10. This document explains what data the ColorCollect app ("the app", "we") and this website collect, why, and how long it stays around.</p>
 </section>
 
 <section>
@@ -470,7 +475,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 Humperdinckstr. 7<br>
 80807 München<br>
 Germany<br>
-Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
+Email: <a href="mailto:colorcollectapp@gmail.com">colorcollectapp@gmail.com</a></p>
 <p>We are not required to appoint a data protection officer.</p>
 </section>
 
@@ -481,9 +486,9 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <li><strong>Usage statistics (only if you agree)</strong> — the app asks once whether it may record a few events (e.g. "montage completed", "paywall opened") against your random account id (pseudonymous: it names no person, but it does link your events together), on our own server, to understand how the app is used. Nothing is sent unless you agree, and you can change your answer anytime in <strong>Settings → Privacy → Send usage statistics</strong> (section 1.7).</li>
 <li><strong>Group mode</strong> — photos and a chosen display name are sent to our backend (Supabase) so the people in your room can see them. Photos are auto-deleted from the server shortly after the room is finalized (typically within an hour), and at most 24 hours after a room goes inactive.</li>
 <li><strong>Optional geotagging</strong> — if you opt in, GPS coordinates are saved locally with each photo. They are not sent to our servers unless you also opt in to sharing a photo's location with your group room.</li>
-<li><strong>Optional crash reports</strong> — off unless you say yes. After your first finished montage the app asks once whether to send anonymous crash reports; you can change your answer anytime in Settings → Privacy (section 1.4).</li>
+<li><strong>Optional crash reports</strong> — off unless you say yes. After your first finished montage the app asks once whether to send crash reports; you can change your answer anytime in Settings → Privacy (section 1.4).</li>
 <li><strong>Bot protection</strong> — when the app first connects to our backend, an invisible Cloudflare Turnstile check may run to keep automated fake accounts out. Cloudflare sees technical device signals (such as your IP address) for that check only (section 1.8).</li>
-<li>We do <strong>not</strong> sell your data and we do not show ads. The <strong>app</strong> contains no third-party trackers. This <strong>website</strong> loads Google Analytics only after you accept cookies, and uses cookieless Cloudflare Web Analytics for basic page counts (see section 6).</li>
+<li>We do <strong>not</strong> sell your data and we do not show ads. The <strong>app</strong> contains no third-party trackers. This <strong>website</strong> loads its analytics (Google Analytics and Cloudflare Web Analytics) only after you accept the cookie banner (see section 6).</li>
 <li><strong>Optional in-app purchases</strong> — an optional premium unlock and optional donations (a "tip jar"). Payment is handled entirely by the App Store / Google Play; we never see or store your payment details. All core features remain free.</li>
 </ul>
 </section>
@@ -514,11 +519,11 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <li><strong>IP address</strong> — like every internet service, our backend sees the IP address you connect from, and Supabase logs it for security purposes according to their own retention policy. We additionally keep a <strong>one-way hash</strong> of it (not the address itself) in two places, only to stop abuse of room codes: when someone enters a room code that doesn't exist (kept at most 2 days, to limit code guessing), and when a host removes someone from a room (kept with that room, so the removed person can't simply rejoin under a new account).</li>
 </ul>
 <h3>1.3 Geotagging (opt-in)</h3>
-<p>If you enable "Save photo locations" in Settings, the app reads the GPS coordinates of each cell photo and stores them <strong>on your device</strong>. They are used to show your montages on an in-app map. By default these coordinates stay <strong>on your device only</strong> and are <strong>not</strong> included in Group-mode uploads. The map background is loaded from the <strong>OpenStreetMap</strong> tile servers (OpenStreetMap Foundation): to draw it, your device downloads the map squares for the area on screen, so that server sees your IP address and which area is shown — never the photos or their exact coordinates. Downloaded map squares are cached on your device (at most 64 MB) and deleted by <strong>Settings → Delete account &amp; all data</strong>.</p>
+<p>If you enable "Save photo locations" in Settings, the app reads the GPS coordinates of each cell photo and stores them <strong>on your device</strong>. They are used to show your montages on an in-app map. By default these coordinates stay <strong>on your device only</strong> and are <strong>not</strong> included in Group-mode uploads. The map background is loaded from the <strong>OpenStreetMap</strong> tile servers (OpenStreetMap Foundation): to draw it, your device downloads the map squares for the area on screen, so that server sees your IP address and which area is shown — never the photos or their exact coordinates. Downloaded map squares are cached on your device (at most 64 MB) and deleted by <strong>Settings → Delete account &amp; all data</strong>. If you make a <strong>Map trail</strong> video from a montage, the path between your photos' locations is drawn into the video, so anyone you share that video with can see where the photos were taken. The video is made on your device; we do not upload it.</p>
 <p>There is a separate, also-optional setting, "Share photo location with my group". If you turn it on, the location of photos you add <strong>in a Group room</strong> is uploaded alongside the photo so the other participants in that room can see where it was taken on their map. This applies only to Group mode — your solo montage locations are never uploaded. Coordinates shared this way are stored with the group photo and are removed when that photo is deleted from our backend (shortly after the room is finalized — typically within an hour — and at most 24 hours after a room goes inactive; see section 2).</p>
 <p>You can turn either setting off at any time. Turning off sharing stops new uploads; existing coordinates on the device remain until you delete the photo or the app.</p>
 <h3>1.4 Crash reports (opt-in)</h3>
-<p>Crash reporting is <strong>off unless you agree to it</strong>. After you finish your first montage the app asks you once ("Help fix crashes?"), and you can turn it on or off at any time under <strong>Settings → Privacy → Send crash reports</strong>. If you agree, the app sends anonymous error reports to Sentry (sentry.io) when it crashes or freezes, and when an important action fails — sharing a montage, uploading a group photo, creating a montage, a purchase, or taking a photo. A report contains the error and its stack trace, the OS version, the device model, the app version, and the random anonymous account id. Before a report leaves your device the app strips file paths, internal ids, links and tokens, e-mail addresses and the device name; reports <strong>never</strong> contain your photos, montages, room codes, display names, location, or device identifiers like IMEI / advertising id. No performance traces, screenshots or tap logs are collected. Turning the setting off stops reporting immediately.</p>
+<p>Crash reporting is <strong>off unless you agree to it</strong>. After you finish your first montage the app asks you once ("Help fix crashes?"), and you can turn it on or off at any time under <strong>Settings → Privacy → Send crash reports</strong>. If you agree, the app sends error reports to Sentry (sentry.io) when it crashes or freezes, and when an important action fails — sharing a montage, uploading a group photo, creating a montage, a purchase, or taking a photo. A report contains the error and its stack trace, the OS version, the device model, the app version, and the random anonymous account id, so reports are pseudonymous rather than anonymous. Before a report leaves your device the app strips file paths, internal ids, links and tokens, e-mail addresses and the device name; reports <strong>never</strong> contain your photos, montages, room codes, display names, location, or device identifiers like IMEI / advertising id. No performance traces, screenshots or tap logs are collected. Turning the setting off stops reporting immediately.</p>
 <h3>1.5 Notifications</h3>
 <p>If you create a group montage with a deadline, the app schedules a one-hour-before local reminder using the system notification service. Reminders are <strong>off until you turn them on</strong> (after your first finished montage, or under <strong>Settings → Reminders</strong>): a daily note naming the color of the day at the time you choose, an evening heads-up on days your streak would otherwise break, and a nudge a day after your last photo when a hunt is still unfinished. The color of the day is calculated on the device, so these need no server either. The system asks for notification permission the first time you turn any of them on; you can revoke it, or switch each reminder off, at any time. All reminders are scheduled and fired entirely on your device — nothing is sent to a push server.</p>
 <h3>1.6 Shared montage links (when you tap Share)</h3>
@@ -623,12 +628,13 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <li><strong>Reports</strong> — what you report, and your reason, reaches only us (section 1.12).</li>
 <li><strong>We (the operators)</strong> — We do not routinely access user data and do not share it with anyone beyond the service providers listed below.</li>
 </ul>
-<p>We use these service providers, each bound by a data processing agreement (or, for Google Play and the App Store, acting under their own terms as payment platforms):</p>
+<p>We use these service providers. Those that process data on our behalf are bound by a data processing agreement; GitHub, Google Play, the App Store and OpenStreetMap act under their own terms:</p>
 <ul>
-<li><strong>Supabase, Inc.</strong> — backend database, storage and server functions, hosted in the EU (Ireland). Supabase support staff can technically access the database in the course of providing the hosted service.</li>
+<li><strong>Supabase, Inc.</strong> — backend database, storage and server functions, hosted in the EU (Ireland); also serves shared montage images on this website (section 6.2). Supabase support staff can technically access the database in the course of providing the hosted service.</li>
 <li><strong>Functional Software, Inc. (Sentry)</strong>, USA — crash reports, only if you opt in (section 1.4).</li>
-<li><strong>Cloudflare, Inc.</strong>, USA — bot protection in the app (section 1.8) and cookieless page statistics on this website (section 6.2).</li>
-<li><strong>GitHub, Inc.</strong> (a Microsoft company), USA — hosts this website (section 6.2).</li>
+<li><strong>Cloudflare, Inc.</strong>, USA — bot protection in the app (section 1.8) and, only if you accept, page statistics on this website (section 6.2).</li>
+<li><strong>Resend</strong> (Plus Five Five, Inc.), USA — delivers messages sent with this website's contact form to our inbox (section 6.2).</li>
+<li><strong>GitHub, Inc.</strong> (a Microsoft company), USA — hosts this website and keeps its server logs under its own privacy statement (section 6.2).</li>
 <li><strong>Google Ireland Ltd. / Google LLC</strong> — Google Analytics on this website, only if you accept cookies (section 6.2).</li>
 <li><strong>Google Play</strong> (Google Ireland Ltd. / Google LLC) and the <strong>App Store</strong> (Apple Inc.) — downloads and purchases.</li>
 <li><strong>OpenStreetMap Foundation</strong> — map tiles (section 1.3); an independent service, not a processor.</li>
@@ -637,7 +643,7 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 
 <section>
 <h2>4. International transfers</h2>
-<p>Our backend is hosted on Supabase in the <strong>EU (Ireland)</strong>. If you're outside the EU, your data is transferred to and stored in the EU. The bot-protection check (section 1.8) is processed by Cloudflare, Inc. on its global network, so those technical signals may be processed outside the EU, including in the United States. The same applies to opt-in crash reports (Sentry), this website's hosting (GitHub) and page statistics (Cloudflare), and Google Analytics if you accept it. Transfers to the United States rely on the EU-U.S. Data Privacy Framework adequacy decision (Art. 45 GDPR) where the provider is certified, and otherwise on the European Commission's Standard Contractual Clauses (Art. 46(2)(c) GDPR).</p>
+<p>Our backend is hosted on Supabase in the <strong>EU (Ireland)</strong>. If you're outside the EU, your data is transferred to and stored in the EU. The bot-protection check (section 1.8) is processed by Cloudflare, Inc. on its global network, so those technical signals may be processed outside the EU, including in the United States. The same applies to opt-in crash reports (Sentry), contact-form messages (Resend), this website's hosting (GitHub) and page statistics (Cloudflare), and Google Analytics if you accept it. <strong>Supabase, Inc.</strong> is a US company: our data is stored in the EU, but its support staff may access it from outside the EU (section 3). Transfers to the United States rely on the EU-U.S. Data Privacy Framework adequacy decision (Art. 45 GDPR) where the provider is certified, and otherwise on the European Commission's Standard Contractual Clauses (Art. 46(2)(c) GDPR).</p>
 </section>
 
 <section>
@@ -646,7 +652,7 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <ul>
 <li><strong>Delete everything in one tap</strong> — <strong>Settings → Delete account &amp; all data</strong>. This wipes every montage, photo, room, setting, and the anonymous account id on this device, and asks our backend to delete every server-side row tied to your anonymous account (participations, photo uploads, votes, abuse-prevention counters, shared montage links, usage statistics, and the auth record itself). This action cannot be undone.</li>
 <li><strong>Delete only local data</strong> — uninstall the app, or use the in-app delete buttons next to individual montages.</li>
-<li><strong>Request server-side deletion by email</strong> — if the in-app deletion fails (e.g. you have no internet at the time), email <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a> with the anonymous account id from Settings and we will purge the server-side data manually within 30 days.</li>
+<li><strong>Request server-side deletion by email</strong> — if the in-app deletion fails (e.g. you have no internet at the time), email <a href="mailto:colorcollectapp@gmail.com">colorcollectapp@gmail.com</a> with the anonymous account id from Settings and we will purge the server-side data manually within 30 days.</li>
 <li><strong>Export your data</strong> — montages live on your device and can be saved to your gallery via the share sheet. To request a copy of server-side data, email the support address above.</li>
 </ul>
 <p>Under the GDPR you also have the right to <strong>access</strong> the data we hold about you (Art. 15), to have it <strong>corrected</strong> (Art. 16) or <strong>erased</strong> (Art. 17), to <strong>restrict</strong> its processing (Art. 18), to receive it in a portable format (<strong>data portability</strong>, Art. 20), and to <strong>withdraw any consent</strong> at any time without affecting processing done before (Art. 7(3)).</p>
@@ -656,8 +662,8 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <h3>5.1 Why we may process your data (legal bases)</h3>
 <ul>
 <li><strong>To provide what you asked for</strong> (Art. 6(1)(b) GDPR) — Group rooms, uploads, votes, comments, shared montage links, invite and rematch features, and checking a premium purchase with the store.</li>
-<li><strong>Your consent</strong> (Art. 6(1)(a) GDPR, and § 25(1) TDDDG for access to your device) — usage statistics, crash reports, sharing photo locations with your group, reminders, and Google Analytics on this website. You can withdraw consent at any time with effect for the future, using the in-app setting or the "Cookie settings" link at the bottom of every page on this website.</li>
-<li><strong>Our legitimate interests</strong> (Art. 6(1)(f) GDPR) — keeping the service secure and free of abuse (bot protection, per-day counters, hashed IPs, text checks, reports and blocks, server and hosting logs, cookieless page statistics) and reading invite links you followed before installing (section 1.9). You can object to this processing at any time (section 5).</li>
+<li><strong>Your consent</strong> (Art. 6(1)(a) GDPR, and § 25(1) TDDDG for access to your device) — usage statistics, crash reports, sharing photo locations with your group, reminders, and Google Analytics and Cloudflare Web Analytics on this website. You can withdraw consent at any time with effect for the future, using the in-app setting or the "Cookie settings" link at the bottom of every page on this website.</li>
+<li><strong>Our legitimate interests</strong> (Art. 6(1)(f) GDPR) — keeping the service secure and free of abuse (bot protection, per-day counters, hashed IPs, text checks, reports and blocks, server and hosting logs) and reading invite links you followed before installing (section 1.9). You can object to this processing at any time (section 5).</li>
 </ul>
 </section>
 
@@ -667,10 +673,13 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <p>The app does not use advertising identifiers or third-party trackers. The only third-party code that runs is the invisible Cloudflare Turnstile bot check described in section 1.8, which Cloudflare may support with its own strictly necessary cookies inside that hidden web view; it is used only to tell people apart from bots, never for advertising or tracking. We do not integrate Facebook SDK, Google Ads, or similar.</p>
 <h3>6.2 On this website</h3>
 <p><b>Hosting.</b> This website is hosted on GitHub Pages (GitHub, Inc.). When you open a page, GitHub's servers process your IP address, the page requested, the time, and your browser's User-Agent to deliver the page and to protect the service; GitHub keeps these server logs under its own policies. Legal basis: our legitimate interest in delivering a secure website (Art. 6(1)(f) GDPR).</p>
-<p><b>Cookieless page statistics.</b> We use <b>Cloudflare Web Analytics</b> to count page views, referrers and load times. It sets no cookies, does not use local storage or fingerprinting, and does not track you across sites or visits; Cloudflare receives your IP address and browser details with each page view and reports only aggregated numbers to us. Legal basis: our legitimate interest in knowing which pages are used (Art. 6(1)(f) GDPR). See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
-<p><b>Google Analytics (only with your consent).</b> If you press <b>Accept</b> on the cookie banner, this website loads <b>Google Analytics (GA4)</b> to understand aggregate traffic — for example how many people visit, which pages they view, and roughly where visitors come from. Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_*</code>, kept for up to 2 years) to do this. Until you accept, the Google Analytics script is not loaded at all, so nothing is sent to Google. If you press <b>Decline</b> (or ignore the banner), it stays off. Legal basis: your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).</p>
-<p>Your choice is remembered in your browser's local storage (key <code>cc_consent</code>) so we don't ask again. You can change it at any time with the <b>Cookie settings</b> link at the bottom of every page; declining after accepting stops Google Analytics and deletes its cookies.</p>
-<p>We use analytics only in aggregate. We do <b>not</b> use it for advertising, ad personalization, or to build a profile of you — <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> stay denied even after you accept. Google processes this data as described in <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The website does not integrate Facebook SDK, Google Ads, or similar.</p>
+<p><b>Shared montages.</b> When you open a shared montage link (<code>/m/</code>), the page loads that montage image from our backend (Supabase, EU), which sees your IP address to deliver it. Nothing else is recorded. Legal basis: showing you the content you opened (Art. 6(1)(f) GDPR).</p>
+<p id="contact-form"><b>Contact form.</b> If you use the form on <a href="https://colorcollectapp.com/contact/">our contact page</a>, we receive your name, email address and message, and our backend (Supabase, EU) keeps a one-way hash of your IP address (not the address itself) to limit spam. The message is stored on our backend and forwarded to our inbox by our email provider <b>Resend</b> (Plus Five Five, Inc., USA). We use it only to answer you and delete the stored copy after <b>180 days</b>; correspondence we need to keep for legal reasons is kept as long as the law requires. Legal basis: answering your enquiry (Art. 6(1)(b) GDPR where it concerns a contract or the app, otherwise our legitimate interest in replying, Art. 6(1)(f) GDPR). The page loads no third-party scripts.</p>
+<p><b>Analytics — only with your consent.</b> Until you press <b>Accept</b> on the cookie banner, no analytics script is loaded and nothing is sent to Google or Cloudflare. If you press <b>Decline</b> (or ignore the banner), it stays that way. Legal basis for both tools below: your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).</p>
+<p><b>Google Analytics (GA4).</b> Helps us understand aggregate traffic — for example how many people visit, which pages they view, and roughly where visitors come from. Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_*</code>, kept for up to 2 years) to do this. Google processes this data as described in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p><b>Cloudflare Web Analytics.</b> Counts page views, referrers and load times. It sets no cookies and does not track you across sites or visits, but its script reads technical details from your browser (such as page load timings) and Cloudflare receives your IP address and browser details with each page view; we see only aggregated numbers. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+<p>Your choice is remembered in your browser's local storage (key <code>cc_consent_v2</code>) so we don't ask again; storing it needs no consent (§ 25(2) Nr. 2 TDDDG). You can change it at any time with the <b>Cookie settings</b> link at the bottom of every page; declining after accepting stops both tools from the next page on and deletes the Google Analytics cookies.</p>
+<p>We use analytics only in aggregate. We do <b>not</b> use it for advertising, ad personalization, or to build a profile of you — <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> stay denied even after you accept. The website does not integrate Facebook SDK, Google Ads, or similar.</p>
 </section>
 
 <section>
@@ -693,7 +702,7 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 
 <section>
 <h2>10. Contact</h2>
-<p>Questions, complaints, or deletion requests: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
+<p>Questions, complaints, or deletion requests: <a href="mailto:colorcollectapp@gmail.com">colorcollectapp@gmail.com</a></p>
 </section>
 </main>
 <footer class="site-foot"><div class="wrap">
@@ -715,6 +724,7 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 <a href="https://colorcollectapp.com/privacy-policy/">Privacy policy</a>
 <a href="https://colorcollectapp.com/terms-of-service/">Terms of service</a>
 <a href="https://colorcollectapp.com/impressum/">Impressum</a>
+<a href="/contact/">Contact</a>
 <a href="#" id="cc-settings" hidden>Cookie settings</a>
 <a href="/color-of-the-day/">Color of the day</a>
 <a href="/color-of-the-day-widget/">Color of the day widget</a>
@@ -731,19 +741,20 @@ Email: <a href="mailto:lancimator@gmail.com">lancimator@gmail.com</a></p>
 </div>
 </div></footer>
 <div id="cc-consent" class="cc-consent" role="region" aria-label="Cookie consent" hidden>
-<p>With your consent we use Google Analytics cookies to understand site traffic. Nothing is loaded until you accept; you can change your mind anytime via "Cookie settings" at the bottom of every page. <a href="https://colorcollectapp.com/privacy-policy/#cookies">Privacy policy</a></p>
+<p>With your consent we use Google Analytics (which sets cookies) and Cloudflare Web Analytics (no cookies) to understand site traffic. Nothing is loaded until you accept; you can change your mind anytime via "Cookie settings" at the bottom of every page. <a href="https://colorcollectapp.com/privacy-policy/#cookies">Privacy policy</a></p>
 <div class="cc-consent-actions">
 <button type="button" id="cc-consent-decline">Decline</button>
 <button type="button" id="cc-consent-accept">Accept</button>
 </div>
 </div>
 <script>(function(){
-var KEY='cc_consent',saved=null;
-try{saved=localStorage.getItem(KEY);}catch(e){}
+var KEY='cc_consent_v2',saved=null;
+try{saved=localStorage.getItem(KEY);localStorage.removeItem('cc_consent');}catch(e){}
 var el=document.getElementById('cc-consent');
 if(!el)return;
 // Withdrawing must be as easy as accepting (GDPR Art. 7(3)): stop GA and
-// expire its cookies on this host and the parent domain.
+// expire its cookies on this host and the parent domain. The cookieless
+// Cloudflare beacon can't be unloaded mid-page; it isn't loaded on the next.
 function revoke(){
 if(window.ccGaLoaded)gtag('consent','update',{'analytics_storage':'denied'});
 document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
@@ -753,7 +764,7 @@ document.cookie=n+'=;max-age=0;path=/';document.cookie=n+'=;max-age=0;path=/;dom
 document.getElementById('cc-consent-accept').addEventListener('click',function(){
 try{localStorage.setItem(KEY,'granted');}catch(e){}
 if(window.ccGaLoaded)gtag('consent','update',{'analytics_storage':'granted'});
-ccLoadGa();el.hidden=true;
+ccLoadAnalytics();el.hidden=true;
 });
 document.getElementById('cc-consent-decline').addEventListener('click',function(){
 try{localStorage.setItem(KEY,'denied');}catch(e){}
