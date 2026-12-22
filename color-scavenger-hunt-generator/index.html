@@ -134,7 +134,9 @@ section{margin:78px 0}
 .badges{align-items:center}
 .store-badge{display:inline-flex;line-height:0;border-radius:9px;transition:transform .2s,box-shadow .2s}
 .store-badge:hover{text-decoration:none;transform:translateY(-2px)}
-.store-badge-img{display:block;width:auto}
+/* max-width:none: the global img cap would squash the Play badge, whose
+   negative margin makes its link narrower than the artwork. */
+.store-badge-img{display:block;width:auto;max-width:none}
 .store-badge-img.ios{height:52px}
 .store-badge-img.play{height:77px;margin:-12.5px}
 
